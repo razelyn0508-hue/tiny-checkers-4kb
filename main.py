@@ -75,9 +75,10 @@ def S(st,sd,dp,al,be,ply,ck,pl):
 def CH(st,sd,ck,pl,legal):
  global ND,BD,KL
  if len(legal)==1:return legal[0],0
- tt=P(st[0]|st[1]|st[2]|st[3]);BD=(26000,18000,12000,8000)[(tt>7)+(tt>12)+(tt>18)]
+ tt=P(st[0]|st[1]|st[2]|st[3]);BD=(22000,15500,10500,7000)[(tt>7)+(tt>12)+(tt>18)]
  if len(legal)<=3:BD=BD*7//5
  if pl>=70:BD=BD*3//5
+ if pl>=140:BD=BD*2//3
  if len(TT)>300000:TT.clear()
  ND=0;KL=[None]*256;key=(st,sd,ck);sc=0;dp=1
  while dp<65:
